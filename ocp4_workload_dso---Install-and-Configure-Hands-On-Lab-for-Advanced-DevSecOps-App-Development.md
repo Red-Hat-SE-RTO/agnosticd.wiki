@@ -50,7 +50,7 @@ done
 $ oc create secret generic openshift-oauth-user-credentials --from-file=htpasswd=/tmp/passwordFile  -n openshift-config
 ```
 
-**Confiure htpasswd for local-user accounts**
+**Configure htpasswd for local-user accounts**
 ```
 #!/bin/bash
 PROVIDER_NAME=local-users
@@ -136,7 +136,7 @@ ansible-playbook -i ${TARGET_HOST}, ./configs/ocp-workloads/ocp-workload.yml \
 
 **Ansible tower inventory settings for Agnosticd**
 SCM URL: `https://github.com/Red-Hat-SE-RTO/agnosticd`
-``
+Branch: `ocp4_workload_dso`
 ![](https://i.imgur.com/MruIcda.png)
 
 **Ansible tower template**
