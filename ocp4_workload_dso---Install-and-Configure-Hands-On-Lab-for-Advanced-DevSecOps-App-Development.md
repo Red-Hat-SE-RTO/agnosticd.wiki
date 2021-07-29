@@ -135,7 +135,7 @@ ansible-playbook -i ${TARGET_HOST}, ./configs/ocp-workloads/ocp-workload.yml \
 #### From Ansible tower
 
 **Ansible tower inventory settings for Agnosticd**
-SCM URL: `https://github.com/Red-Hat-SE-RTO/agnosticd`
+SCM URL: `https://github.com/Red-Hat-SE-RTO/agnosticd`. 
 Branch: `ocp4_workload_dso`
 ![](https://i.imgur.com/MruIcda.png)
 
