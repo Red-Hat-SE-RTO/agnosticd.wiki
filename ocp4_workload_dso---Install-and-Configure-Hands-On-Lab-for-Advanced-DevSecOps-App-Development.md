@@ -4,19 +4,15 @@
 
 **Jumpbox Requirements**
 
-* Create bastion host on AWS
-* assign route53 name to the server. `example  bastion.devsecops.example.opentlc.com`
+**If you are running in AWS**
+* Create RHEL 8.x bastion host on AWS
+* assign route53 name to the server. `EAXMPLE:  bastion.devsecops.example.opentlc.com`
 * follow the commands below 
 
 ```
 curl -OL https://gist.githubusercontent.com/tosin2013/ae925297c1a257a1b9ac8157bcc81f31/raw/142d8dd142b031d59c14a7a7ad6f3000ad775453/configure-rhel8.x.sh
 chmod +x configure-rhel8.x.sh
 ./configure-rhel8.x.sh
-```
-**On standard machine**
-```
-sudo subscription-manager repos --enable ansible-2.9-for-rhel-8-x86_64-rpms
-sudo dnf install ansible -y
 ```
 
 **Install pip packages**
@@ -28,6 +24,11 @@ sudo pip3 install kubernetes openshift
 **On AWS**
 ```
 sudo pip3 install ansible
+```
+**On standard machine**
+```
+sudo subscription-manager repos --enable ansible-2.9-for-rhel-8-x86_64-rpms
+sudo dnf install ansible -y
 ```
 
 **Install packages required for ansible playbooks**
@@ -163,15 +164,15 @@ ansible-playbook -i ${TARGET_HOST}, ./configs/ocp-workloads/ocp-workload.yml \
 ![](https://i.imgur.com/MruIcda.png)
 
 **Ansible tower template**
-![](https://i.imgur.com/UenhMHJ.png)
+
 
 **Ansible tower Deployment Variable**
 ```
 ---
-bastion_internal: 192.168.1.12
+bastion_internal: 34.243.1.29
 ocp_username: kubeadmin
-ansible_user: "admin"
-ansible_ssh_private_key_file: "~/.ssh/id_rsa"
+ansible_user: "ec2-user"
+ansible_ssh_private_key_file: "/tmp/openaws.pem"
 ocp_workload: ocp4_workload_dso
 ocp4_dso_guid: "devsecops"
 ocp4_dso_domain: "devsecops.guid.example.com"
@@ -189,10 +190,10 @@ ocp4_dso_quay_csv: "quay-operator.v3.5.4"
 **To Delete environment Variables**
 ```
 ---
-bastion_internal: 192.168.1.12
+bastion_internal: 34.243.1.29
 ocp_username: kubeadmin
-ansible_user: "admin"
-ansible_ssh_private_key_file: "~/.ssh/id_rsa"
+ansible_user: "ec2-user"
+ansible_ssh_private_key_file: "/tmp/openaws.pem"
 ocp_workload: ocp4_workload_dso
 ocp4_dso_guid: "devsecops"
 ocp4_dso_domain: "devsecops.guid.example.com"
