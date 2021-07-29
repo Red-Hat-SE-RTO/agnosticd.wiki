@@ -1,5 +1,3 @@
-# ocp4_workload_dso - Install and Configure Hands-On Lab for Advanced DevSecOps App Development 
-
 ### If you are using an RHPDS box these steps may be skipped
 **Github repo location**
 * https://github.com/Red-Hat-SE-RTO/agnosticd/tree/ocp4_workload_dso/ansible/roles_ocp_workloads/ocp4_workload_dso
