@@ -163,7 +163,7 @@ ocp4_dso_quay_channel: "quay-v3.5"
 ocp4_dso_quay_csv: "quay-operator.v3.5.4"
 ```
 
-**To Delete enviornment Variables**
+**To Delete environment Variables**
 ```
 ---
 bastion_internal: 192.168.1.12
