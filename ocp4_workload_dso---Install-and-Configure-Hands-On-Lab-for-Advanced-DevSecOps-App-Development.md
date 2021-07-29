@@ -12,6 +12,9 @@
 curl -OL https://gist.githubusercontent.com/tosin2013/ae925297c1a257a1b9ac8157bcc81f31/raw/142d8dd142b031d59c14a7a7ad6f3000ad775453/configure-rhel8.x.sh
 chmod +x configure-rhel8.x.sh
 ./configure-rhel8.x.sh
+```
+**On standard machine**
+```
 sudo subscription-manager repos --enable ansible-2.9-for-rhel-8-x86_64-rpms
 sudo dnf install ansible -y
 ```
@@ -20,6 +23,11 @@ sudo dnf install ansible -y
 ```
 sudo dnf install python3-pip
 sudo pip3 install kubernetes openshift
+```
+
+**On AWS**
+```
+sudo pip3 install ansible
 ```
 
 **Install packages required for ansible playbooks**
