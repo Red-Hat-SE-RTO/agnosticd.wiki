@@ -36,6 +36,13 @@ ansible-galaxy collection install community.kubernetes
 sudo ansible-galaxy collection install community.kubernetes
 ```
 
+**Install OpenShift CLI**
+```
+curl -OL https://raw.githubusercontent.com/tosin2013/openshift-4-deployment-notes/master/pre-steps/configure-openshift-packages.sh
+chmod +x configure-openshift-packages.sh
+./configure-openshift-packages.sh -i
+```
+
 **Login to Openshift cluster as root**
 ```
 sudo su - root
