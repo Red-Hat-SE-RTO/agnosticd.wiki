@@ -164,7 +164,7 @@ ansible-playbook -i ${TARGET_HOST}, ./configs/ocp-workloads/ocp-workload.yml \
 ![](https://i.imgur.com/MruIcda.png)
 
 **Ansible tower template**
-
+![](https://i.imgur.com/rJvkE1i.png)
 
 **Ansible tower Deployment Variable**
 ```
