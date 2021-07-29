@@ -3,7 +3,16 @@
 * https://github.com/Red-Hat-SE-RTO/agnosticd/tree/ocp4_workload_dso/ansible/roles_ocp_workloads/ocp4_workload_dso
 
 **Jumpbox Requirements**
+
+* Create nation host on AWS
+* assign route53 name to server. 
+* follow the commands below 
+
 ```
+sudo su - sudouser
+curl -OL https://gist.githubusercontent.com/tosin2013/ae925297c1a257a1b9ac8157bcc81f31/raw/142d8dd142b031d59c14a7a7ad6f3000ad775453/configure-rhel8.x.sh
+chmod +x configure-rhel8.x.sh
+./configure-rhel8.x.sh
 sudo subscription-manager repos --enable ansible-2.9-for-rhel-8-x86_64-rpms
 sudo dnf install ansible -y
 ```
