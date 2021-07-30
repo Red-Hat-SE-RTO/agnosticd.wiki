@@ -76,7 +76,7 @@ $ oc create secret generic openshift-oauth-user-credentials --from-file=htpasswd
 
 **Configure users on bastion Host**
 ```
-#!/bin/bash 
+#!/bin/bash
 set -xe
 if [ -z $1 ];
 then 
@@ -87,17 +87,18 @@ fi
 
 USER=user
 for (( c=1; c<=5; c++ ))
-if getent passwd ${USERNAME}${c} > /dev/null 2>&1; then
-    echo "${USERNAME}${c} exists"
-else
-    echo "${USERNAME}${c} does not exist"
-    useradd ${USERNAME}${c}
-    passwd ${USERNAME}${c}
-fi
+do 
+    if getent passwd ${USERNAME}${c} > /dev/null 2>&1; then
+        echo "${USERNAME}${c} exists"
+    else
+        echo "${USERNAME}${c} does not exist"
+        useradd ${USERNAME}${c}
+        passwd ${USERNAME}${c}
+    fi
 
-usermod -aG wheel ${USERNAME}${c}
-echo "${USERNAME}${c} ALL=(root) NOPASSWD:ALL" | tee -a /etc/sudoers.d/${USERNAME}${c}
-chmod 0440 /etc/sudoers.d/${USERNAME}${c}
+    usermod -aG wheel ${USERNAME}${c}
+    echo "${USERNAME}${c} ALL=(root) NOPASSWD:ALL" | tee -a /etc/sudoers.d/${USERNAME}${c}
+    chmod 0440 /etc/sudoers.d/${USERNAME}${c}
 done
 ```
 
