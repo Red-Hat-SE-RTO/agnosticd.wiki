@@ -78,14 +78,8 @@ $ oc create secret generic openshift-oauth-user-credentials --from-file=htpasswd
 ```
 #!/bin/bash
 set -xe
-if [ -z $1 ];
-then 
-  echo "Please pass user to be created."
-  echo "USAGE: $@ username"
-  exit 1
-fi
 
-USER=user
+USERNAME=user
 for (( c=1; c<=5; c++ ))
 do 
     if getent passwd ${USERNAME}${c} > /dev/null 2>&1; then
