@@ -34,7 +34,7 @@ sudo dnf install ansible git -y
 **Install packages required for ansible playbooks**
 ```
 ansible-galaxy collection install community.kubernetes
-sudo ansible-galaxy collection install community.kubernetes
+ansible-galaxy collection install kubernetes.core
 ```
 
 **Install OpenShift CLI**
