@@ -28,7 +28,7 @@ sudo pip3 install ansible
 **On standard machine**
 ```
 sudo subscription-manager repos --enable ansible-2.9-for-rhel-8-x86_64-rpms
-sudo dnf install ansible -y
+sudo dnf install ansible git -y
 ```
 
 **Install packages required for ansible playbooks**
